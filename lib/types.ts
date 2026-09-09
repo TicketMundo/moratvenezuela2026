@@ -44,6 +44,8 @@ export interface SuiteDestacada {
   mostrar: boolean;
   kicker: string;
   nombre: string;
+  /** Sits under the name on the card, e.g. "(10 personas por Suite)". */
+  subtitulo: string;
   precio: string;
   /** Opens the modal. */
   labelBoton: string;
@@ -280,6 +282,7 @@ export const DEFAULT_MORAT_CONFIG: MoratConfig = {
     mostrar: true,
     kicker: "Cusica",
     nombre: "Experience Box Suites",
+    subtitulo: "(10 personas por Suite)",
     precio: "3.000$",
     labelBoton: "Ver Información",
     beneficios: [

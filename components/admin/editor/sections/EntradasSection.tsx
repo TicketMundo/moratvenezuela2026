@@ -306,6 +306,12 @@ export function EntradasSection({ eventoId }: Props) {
             {...register("suite.nombre")}
           />
           <Input
+            label="Subtítulo"
+            id="suite.subtitulo"
+            placeholder="Ej: (10 personas por Suite)"
+            {...register("suite.subtitulo")}
+          />
+          <Input
             label="Precio"
             id="suite.precio"
             placeholder="Ej: 3.000$"

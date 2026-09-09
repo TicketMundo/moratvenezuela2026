@@ -957,28 +957,22 @@ a[data-slot]:hover img {
 }
 
 /* ===== Suite destacada =====
-   First card in the tickets grid, spanning both columns. `.mt-tgroup` gives it
-   the ticket-card shell; this lays it out as a row and keeps its prism bar lit
-   instead of only on hover. */
+   First card in the tickets grid, spanning both columns. `.mt-tgroup` supplies
+   the shell and the column layout, including the action pinned to the bottom;
+   this only widens it, centres it and keeps the prism bar lit rather than
+   waiting for hover. */
 .mt-suite {
   grid-column: 1 / -1;
-  flex-direction: row;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px 28px;
-  padding: 26px 28px;
-  text-align: left;
+  padding: 28px 28px 24px;
+  text-align: center;
 }
 .mt-suite::before {
   opacity: 1;
   height: 3px;
 }
-.mt-suite-info {
-  flex: 1 1 240px;
-}
 .mt-suite-kicker {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   font-family: var(--mt-mono);
   font-size: 11px;
   letter-spacing: 0.28em;
@@ -988,7 +982,7 @@ a[data-slot]:hover img {
 .mt-suite-name {
   margin: 0;
   font-family: var(--mt-display);
-  font-size: clamp(19px, 3.2vw, 30px);
+  font-size: clamp(20px, 3.6vw, 32px);
   font-weight: 900;
   font-stretch: 115%;
   line-height: 1.05;
@@ -996,31 +990,19 @@ a[data-slot]:hover img {
   text-transform: uppercase;
   color: var(--mt-hueso);
 }
-.mt-suite-cta {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: clamp(16px, 3vw, 26px);
+.mt-suite-sub {
+  margin: 8px 0 0;
+  font-family: var(--mt-mono);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--mt-humo);
 }
-.mt-suite-price {
-  font-family: var(--mt-display);
-  font-size: clamp(22px, 3.4vw, 32px);
-  font-weight: 900;
-  font-stretch: 118%;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  color: var(--mt-hueso);
+/* Tightens `.mt-price`'s default top margin now that a subtitle sits above. */
+.mt-suite .mt-suite-price {
+  margin: 16px 0 22px;
 }
 @media (max-width: 600px) {
-  .mt-suite {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 22px 20px;
-  }
-  .mt-suite-cta {
-    width: 100%;
-    justify-content: space-between;
-  }
+  .mt-suite { padding: 24px 20px 20px; }
 }
 
 /* ===== Modal de la suite ===== */

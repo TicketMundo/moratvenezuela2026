@@ -46,13 +46,15 @@ export function SuiteCard({ suite }: Props) {
 
   return (
     <>
+      {/* Centred like the regular ticket cards, with the action pinned to the
+          bottom by `.mt-tgroup-action { margin-top: auto }`. */}
       <div className="mt-tgroup mt-suite">
-        <div className="mt-suite-info">
-          {suite.kicker && <p className="mt-suite-kicker">{suite.kicker}</p>}
-          <h4 className="mt-suite-name">{suite.nombre}</h4>
-        </div>
-        <div className="mt-suite-cta">
-          {suite.precio && <span className="mt-suite-price">{suite.precio}</span>}
+        {suite.kicker && <p className="mt-suite-kicker">{suite.kicker}</p>}
+        <h4 className="mt-suite-name">{suite.nombre}</h4>
+        {suite.subtitulo && <p className="mt-suite-sub">{suite.subtitulo}</p>}
+        {suite.precio && <div className="mt-price mt-suite-price">{suite.precio}</div>}
+
+        <div className="mt-tgroup-action">
           <button type="button" className="mt-buy" onClick={() => setAbierta(true)}>
             {suite.labelBoton || "Ver Información"}
           </button>
