@@ -1,12 +1,14 @@
 import { Fragment } from "react";
-import type { ArtSlot, Funcion, Entrada, Cola } from "@/lib/types";
+import type { ArtSlot, Funcion, Entrada, Cola, SuiteDestacada } from "@/lib/types";
 import { isUrl } from "@/lib/morat-render";
 import { SectionTitle } from "./ArtSlot";
 import { BotonCompra } from "./BotonCompra";
+import { SuiteCard } from "./SuiteCard";
 
 interface Props {
   arte: ArtSlot;
   nota: string;
+  suite: SuiteDestacada;
   funciones: Funcion[];
   cola: Cola;
 }
@@ -25,12 +27,14 @@ function EntradaAction({ entrada, cola }: { entrada: Entrada; cola: Cola }) {
  * Ticket types grouped by night. Each night contributes a full-width heading
  * followed by its cards, so days never bleed into each other in the grid.
  */
-export function EntradasSection({ arte, nota, funciones, cola }: Props) {
+export function EntradasSection({ arte, nota, suite, funciones, cola }: Props) {
   const visibles = funciones
     .map((f) => ({ ...f, entradas: f.entradas.filter((e) => e.estado !== "hidden") }))
     .filter((f) => f.heading || f.entradas.length > 0);
 
-  if (visibles.length === 0) return null;
+  const haySuite = suite.mostrar && suite.nombre.trim().length > 0;
+
+  if (visibles.length === 0 && !haySuite) return null;
 
   return (
     <section className="mt-sec">
@@ -38,6 +42,9 @@ export function EntradasSection({ arte, nota, funciones, cola }: Props) {
       {nota && <p className="mt-tickets-note">{nota}</p>}
 
       <div className="mt-tickets">
+        {/* First in the grid and spanning both columns, above the nights. */}
+        {haySuite && <SuiteCard suite={suite} />}
+
         {visibles.map((funcion, fi) => (
           <Fragment key={fi}>
             {funcion.heading && <div className="mt-tday">{funcion.heading}</div>}

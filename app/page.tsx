@@ -147,6 +147,7 @@ export default async function HomePage() {
             <EntradasSection
               arte={config.arteTituloEntradas}
               nota={config.entradasNota}
+              suite={config.suite}
               funciones={config.funciones}
               cola={config.cola}
             />

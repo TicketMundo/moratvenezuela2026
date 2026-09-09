@@ -4,6 +4,7 @@ import { useFieldArray, useFormContext } from "react-hook-form";
 import { Plus, Trash2, ArrowUp, ArrowDown, Ticket } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
+import { Textarea } from "@/components/ui/Textarea";
 import { Card } from "@/components/ui/Card";
 import { Select } from "@/components/ui/Select";
 import { Switch } from "@/components/ui/Switch";
@@ -135,8 +136,114 @@ function EntradasDeFuncion({ funcionIndex }: { funcionIndex: number }) {
   );
 }
 
+/**
+ * Benefit bullets are a string[], managed with watch + setValue rather than
+ * useFieldArray, which only handles object arrays. Same pattern the song list
+ * uses.
+ */
+function BeneficiosSuite() {
+  const { register, watch, setValue } = useFormContext<MoratConfigInput>();
+  const beneficios: string[] = watch("suite.beneficios") ?? [];
+  const [nuevo, setNuevo] = useState("");
+
+  function add() {
+    const t = nuevo.trim();
+    if (!t) return;
+    setValue("suite.beneficios", [...beneficios, t], { shouldDirty: true });
+    setNuevo("");
+  }
+  function quitar(idx: number) {
+    setValue(
+      "suite.beneficios",
+      beneficios.filter((_, i) => i !== idx),
+      { shouldDirty: true }
+    );
+  }
+  function mover(from: number, to: number) {
+    if (to < 0 || to >= beneficios.length) return;
+    const next = [...beneficios];
+    const [item] = next.splice(from, 1);
+    next.splice(to, 0, item);
+    setValue("suite.beneficios", next, { shouldDirty: true });
+  }
+
+  return (
+    <div className="flex flex-col gap-2">
+      <label className="text-sm font-medium">Beneficios</label>
+
+      <div className="flex gap-2">
+        <Input
+          id="nuevo-beneficio"
+          placeholder="Ej: Lounge VIP con Wi-Fi; baños y barra propios."
+          value={nuevo}
+          onChange={(e) => setNuevo(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              add();
+            }
+          }}
+          className="flex-1"
+          aria-label="Nuevo beneficio"
+        />
+        <Button type="button" variant="secondary" size="sm" onClick={add}>
+          <Plus className="h-4 w-4" />
+          Agregar
+        </Button>
+      </div>
+
+      {beneficios.length === 0 && (
+        <p className="text-sm opacity-50 py-2">Sin beneficios cargados.</p>
+      )}
+
+      {beneficios.map((b, idx) => (
+        <div key={idx} className="flex items-center gap-2">
+          <div className="flex flex-col gap-0.5">
+            <button
+              type="button"
+              aria-label="Mover arriba"
+              disabled={idx === 0}
+              onClick={() => mover(idx, idx - 1)}
+              className="h-5 w-5 inline-flex items-center justify-center rounded hover:bg-base-light dark:hover:bg-base-dark disabled:opacity-30 transition-colors"
+            >
+              <ArrowUp className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              aria-label="Mover abajo"
+              disabled={idx === beneficios.length - 1}
+              onClick={() => mover(idx, idx + 1)}
+              className="h-5 w-5 inline-flex items-center justify-center rounded hover:bg-base-light dark:hover:bg-base-dark disabled:opacity-30 transition-colors"
+            >
+              <ArrowDown className="h-3.5 w-3.5" />
+            </button>
+          </div>
+          <Input
+            id={`suite.beneficios-${idx}`}
+            {...register(`suite.beneficios.${idx}`)}
+            defaultValue={b}
+            className="flex-1"
+            aria-label={`Beneficio ${idx + 1}`}
+          />
+          <button
+            type="button"
+            aria-label={`Eliminar beneficio ${idx + 1}`}
+            onClick={() => quitar(idx)}
+            className="h-8 w-8 inline-flex items-center justify-center rounded-input hover:bg-brand/10 text-brand transition-colors shrink-0"
+          >
+            <Trash2 className="h-4 w-4" />
+          </button>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function EntradasSection({ eventoId }: Props) {
   const { control, register, watch } = useFormContext<MoratConfigInput>();
+
+  const suiteVisible = watch("suite.mostrar");
+  const suiteLink = (watch("suite.linkReserva") ?? "").trim();
 
   const colaActiva = watch("cola.activa");
   const colaRecurso = (watch("cola.recurso") ?? "").trim();
@@ -172,6 +279,76 @@ export function EntradasSection({ eventoId }: Props) {
           placeholder="Ej: Mismo show las dos noches — elegí la fecha que prefieras."
           {...register("entradasNota")}
         />
+      </Card>
+
+      <Card className="flex flex-col gap-5">
+        <div>
+          <h3 className="text-sm font-semibold">Suite destacada</h3>
+          <p className="text-xs opacity-60 mt-0.5">
+            Va arriba de las entradas, ocupando las dos columnas. Su botón no lleva a comprar:
+            abre una ventana con el detalle y ahí está el botón de reserva.
+          </p>
+        </div>
+
+        <Switch id="suite.mostrar" label="Mostrar la suite" {...register("suite.mostrar")} />
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <Input
+            label="Antetítulo"
+            id="suite.kicker"
+            placeholder="Ej: Cusica"
+            {...register("suite.kicker")}
+          />
+          <Input
+            label="Nombre"
+            id="suite.nombre"
+            placeholder="Ej: Experience Box Suites"
+            {...register("suite.nombre")}
+          />
+          <Input
+            label="Precio"
+            id="suite.precio"
+            placeholder="Ej: 3.000$"
+            {...register("suite.precio")}
+          />
+          <Input
+            label="Texto del botón"
+            id="suite.labelBoton"
+            placeholder="Ej: Ver Información"
+            {...register("suite.labelBoton")}
+          />
+        </div>
+
+        <BeneficiosSuite />
+
+        <Textarea
+          label="Cierre"
+          id="suite.cierre"
+          rows={3}
+          placeholder="La frase que va en el recuadro, debajo de los beneficios."
+          {...register("suite.cierre")}
+        />
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <Input
+            label="Texto del botón de reserva"
+            id="suite.labelReserva"
+            placeholder="Ej: Reservar Suite"
+            {...register("suite.labelReserva")}
+          />
+          <Input
+            label="Link del formulario"
+            id="suite.linkReserva"
+            placeholder="https://..."
+            {...register("suite.linkReserva")}
+          />
+        </div>
+
+        {suiteVisible && suiteLink === "" && (
+          <p className="text-sm text-brand">
+            Falta el link del formulario: el botón de reserva se ve igual pero no navega.
+          </p>
+        )}
       </Card>
 
       <Card className="flex flex-col gap-5">

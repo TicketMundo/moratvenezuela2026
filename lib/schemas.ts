@@ -30,6 +30,18 @@ export const funcionSchema = z.object({
   entradas: z.array(entradaSchema).default([]),
 });
 
+export const suiteDestacadaSchema = z.object({
+  mostrar: z.boolean().default(false),
+  kicker: z.string().default(""),
+  nombre: z.string().default(""),
+  precio: z.string().default(""),
+  labelBoton: z.string().default("Ver Información"),
+  beneficios: z.array(z.string()).default([]),
+  cierre: z.string().default(""),
+  labelReserva: z.string().default("Reservar Suite"),
+  linkReserva: z.string().default(""),
+});
+
 export const colaSchema = z.object({
   activa: z.boolean().default(false),
   recurso: z.string().default(""),
@@ -121,6 +133,17 @@ export const moratConfigSchema = z.object({
   /* 5 · Entradas */
   arteTituloEntradas: artSlotSchema.default({ image: "", imageMobile: "", link: "" }),
   entradasNota: z.string().default(""),
+  suite: suiteDestacadaSchema.default({
+    mostrar: false,
+    kicker: "",
+    nombre: "",
+    precio: "",
+    labelBoton: "Ver Información",
+    beneficios: [],
+    cierre: "",
+    labelReserva: "Reservar Suite",
+    linkReserva: "",
+  }),
   funciones: z.array(funcionSchema).default([]),
   cola: colaSchema.default({ activa: false, recurso: "" }),
 

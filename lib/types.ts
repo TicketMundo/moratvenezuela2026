@@ -36,6 +36,26 @@ export interface Funcion {
 }
 
 /**
+ * Headline hospitality product, shown above the regular tickets and spanning
+ * both columns of the grid. Its button opens a modal with the detail rather
+ * than going straight out to a purchase link.
+ */
+export interface SuiteDestacada {
+  mostrar: boolean;
+  kicker: string;
+  nombre: string;
+  precio: string;
+  /** Opens the modal. */
+  labelBoton: string;
+  beneficios: string[];
+  /** Closing line under the list. */
+  cierre: string;
+  /** Button inside the modal — opens the booking form in a new tab. */
+  labelReserva: string;
+  linkReserva: string;
+}
+
+/**
  * Virtual waiting room in front of the ticketing skin.
  *
  * Off, or with an empty `recurso`, the buy buttons are plain links and behave
@@ -141,6 +161,7 @@ export interface MoratConfig {
   /* ── 5 · Entradas ──────────────────────────────────────────────── */
   arteTituloEntradas: ArtSlot;
   entradasNota: string;
+  suite: SuiteDestacada;
   funciones: Funcion[];
   cola: Cola;
 
@@ -255,6 +276,27 @@ export const DEFAULT_MORAT_CONFIG: MoratConfig = {
 
   arteTituloEntradas: { ...EMPTY_ART },
   entradasNota: "Mismo show las dos noches — elige la fecha que prefieras.",
+  suite: {
+    mostrar: true,
+    kicker: "Cusica",
+    nombre: "Experience Box Suites",
+    precio: "3.000$",
+    labelBoton: "Ver Información",
+    beneficios: [
+      "Suite para una fecha: 10 personas, 10 brazaletes y gestión flexible de invitados.",
+      "Box delimitado sobre plataforma techada y elevada, con vista privilegiada, mesa y 10 puestos.",
+      "Early access, entrada independiente, estacionamiento exclusivo y valet parking.",
+      "Lounge VIP con Wi-Fi; baños y barra propios; trago de bienvenida.",
+      "Servicio de meseros para solicitar alimentos y bebidas directamente desde la Suite.",
+      "Recarga cashless privada y puntos para cargar teléfonos.",
+      "Cusica Experience Box Suites con opción de envío y precarga anticipada de saldo.",
+      "Sorteos, beneficios y sorpresas exclusivas.",
+    ],
+    cierre:
+      "Tu propio espacio para compartir el concierto con nueve personas más, con vista privilegiada, comodidad y atención durante toda la experiencia.",
+    labelReserva: "Reservar Suite",
+    linkReserva: "",
+  },
   funciones: [
     {
       heading: "Día 1 · Sábado 12 de Diciembre",
