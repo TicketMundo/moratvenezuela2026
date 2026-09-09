@@ -283,7 +283,8 @@ export const DEFAULT_MORAT_CONFIG: MoratConfig = {
     kicker: "Cusica",
     nombre: "Experience Box Suites",
     subtitulo: "(10 personas por Suite)",
-    precio: "3.000$",
+    // Stored bare; formatearPrecio presents it as $3.000.
+    precio: "3000",
     labelBoton: "Ver Información",
     beneficios: [
       "Suite para una fecha: 10 personas, 10 brazaletes y gestión flexible de invitados.",

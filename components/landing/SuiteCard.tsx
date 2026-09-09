@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import type { SuiteDestacada } from "@/lib/types";
-import { isUrl } from "@/lib/morat-render";
+import { isUrl, formatearPrecio } from "@/lib/morat-render";
 
 interface Props {
   suite: SuiteDestacada;
@@ -52,7 +52,7 @@ export function SuiteCard({ suite }: Props) {
         {suite.kicker && <p className="mt-suite-kicker">{suite.kicker}</p>}
         <h4 className="mt-suite-name">{suite.nombre}</h4>
         {suite.subtitulo && <p className="mt-suite-sub">{suite.subtitulo}</p>}
-        {suite.precio && <div className="mt-price mt-suite-price">{suite.precio}</div>}
+        {/* Price lives in the modal only — the card just invites the click. */}
 
         <div className="mt-tgroup-action">
           <button type="button" className="mt-buy" onClick={() => setAbierta(true)}>
@@ -103,7 +103,7 @@ export function SuiteCard({ suite }: Props) {
               {suite.precio && (
                 <p className="mt-suite-costo">
                   <span className="mt-suite-costo-label">Costo por suite</span>
-                  <span className="mt-suite-costo-valor">{suite.precio}</span>
+                  <span className="mt-suite-costo-valor">{formatearPrecio(suite.precio)}</span>
                 </p>
               )}
 

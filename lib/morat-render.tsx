@@ -57,3 +57,26 @@ export function joinMeta(parts: Array<string | undefined>): ReactNode {
 export function pad2(n: number): string {
   return n < 10 ? `0${n}` : String(n);
 }
+
+/**
+ * Renders a bare number as currency — 3000 becomes $3.000.
+ *
+ * Anything that is not purely numeric passes through untouched, so copy the
+ * client wrote deliberately ("Desde $3.000", "REF 50", "A consultar") is never
+ * mangled.
+ *
+ * The grouping is done by hand rather than with toLocaleString: this runs in a
+ * client component, so it renders on the server and again in the browser, and
+ * a locale difference between the two would trip a hydration mismatch.
+ */
+export function formatearPrecio(valor: string): string {
+  const limpio = valor.trim();
+  if (!limpio) return "";
+  // Digits plus optional separators only. Bail out on anything else.
+  if (!/^\d[\d.,\s]*$/.test(limpio)) return limpio;
+
+  const digitos = limpio.replace(/\D/g, "");
+  if (!digitos) return limpio;
+
+  return `$${digitos.replace(/\B(?=(\d{3})+(?!\d))/g, ".")}`;
+}

@@ -997,9 +997,11 @@ a[data-slot]:hover img {
   letter-spacing: 0.16em;
   color: var(--mt-humo);
 }
-/* Tightens `.mt-price`'s default top margin now that a subtitle sits above. */
-.mt-suite .mt-suite-price {
-  margin: 16px 0 22px;
+/* Stands in for the price that used to separate the name block from the
+   action. On the action rather than the subtitle, so the gap holds whether or
+   not a subtitle was filled in. */
+.mt-suite .mt-tgroup-action {
+  padding-top: 24px;
 }
 @media (max-width: 600px) {
   .mt-suite { padding: 24px 20px 20px; }
