@@ -33,6 +33,15 @@ export function VerificacionSection() {
           {...register("verificacion.mostrar")}
         />
 
+        {/* Next to the switch, not only further down: flipping it on is where
+            the missing id actually surprises you. */}
+        {activa && eventoId <= 0 && (
+          <p className="text-sm text-brand">
+            Falta el <strong>ID del evento</strong> más abajo. Sin ese número la sección no
+            aparece en el landing, por más que el switch esté activo.
+          </p>
+        )}
+
         <Input
           label="Título"
           id="verificacion.titulo"
