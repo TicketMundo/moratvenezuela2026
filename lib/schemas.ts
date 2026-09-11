@@ -48,6 +48,15 @@ export const colaSchema = z.object({
   recurso: z.string().default(""),
 });
 
+export const verificacionCompraSchema = z.object({
+  mostrar: z.boolean().default(false),
+  titulo: z.string().default(""),
+  texto: z.string().default(""),
+  labelBoton: z.string().default("Verifica tu compra"),
+  eventoId: z.coerce.number().int().nonnegative().default(0),
+  emailSoporte: z.string().default(""),
+});
+
 export const integranteSchema = z.object({
   nombre: z.string().min(1, "Requerido"),
   rol: z.string().default(""),
@@ -148,6 +157,14 @@ export const moratConfigSchema = z.object({
   }),
   funciones: z.array(funcionSchema).default([]),
   cola: colaSchema.default({ activa: false, recurso: "" }),
+  verificacion: verificacionCompraSchema.default({
+    mostrar: false,
+    titulo: "",
+    texto: "",
+    labelBoton: "Verifica tu compra",
+    eventoId: 0,
+    emailSoporte: "",
+  }),
 
   /* 6 · La Banda */
   arteTituloBanda: artSlotSchema.default({ image: "", imageMobile: "", link: "" }),

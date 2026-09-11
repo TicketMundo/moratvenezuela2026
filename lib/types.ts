@@ -72,6 +72,21 @@ export interface Cola {
   recurso: string;
 }
 
+/**
+ * Self-service e-ticket resend, for buyers whose confirmation never arrived.
+ * Sits after the tickets section.
+ */
+export interface VerificacionCompra {
+  mostrar: boolean;
+  titulo: string;
+  texto: string;
+  labelBoton: string;
+  /** Ticketmundo event id the resend is scoped to. */
+  eventoId: number;
+  /** Escalation address offered in every outcome. */
+  emailSoporte: string;
+}
+
 export interface Integrante {
   nombre: string;
   rol: string;
@@ -166,6 +181,7 @@ export interface MoratConfig {
   suite: SuiteDestacada;
   funciones: Funcion[];
   cola: Cola;
+  verificacion: VerificacionCompra;
 
   /* ── 6 · La Banda ──────────────────────────────────────────────── */
   arteTituloBanda: ArtSlot;
@@ -321,6 +337,15 @@ export const DEFAULT_MORAT_CONFIG: MoratConfig = {
   // Starts off on purpose: it is switched on from the admin once the resource
   // is provisioned on the throttle service.
   cola: { activa: false, recurso: "morat-en-venezuela-2026" },
+
+  verificacion: {
+    mostrar: true,
+    titulo: "¿Hiciste una compra y no te ha llegado tu correo?",
+    texto: "Revisa el estado de tu compra y te reenviamos las entradas al correo con el que pagaste.",
+    labelBoton: "Verifica tu compra",
+    eventoId: 3243,
+    emailSoporte: "Atencionalcliente@ticketmundo.com",
+  },
 
   arteTituloBanda: { ...EMPTY_ART },
   integrantes: [

@@ -13,6 +13,7 @@ import { HeroSection } from "@/components/landing/HeroSection";
 import { MarqueeSection } from "@/components/landing/MarqueeSection";
 import { BeneficoSection } from "@/components/landing/BeneficoSection";
 import { EntradasSection } from "@/components/landing/EntradasSection";
+import { VerificacionSection } from "@/components/landing/VerificacionSection";
 import { BandaSection } from "@/components/landing/BandaSection";
 import { ClaimSection } from "@/components/landing/ClaimSection";
 import { VideosSection } from "@/components/landing/VideosSection";
@@ -151,6 +152,10 @@ export default async function HomePage() {
               funciones={config.funciones}
               cola={config.cola}
             />
+            {config.verificacion.mostrar && config.verificacion.eventoId > 0 && (
+              <VerificacionSection config={config.verificacion} />
+            )}
+
             <BandaSection arte={config.arteTituloBanda} integrantes={config.integrantes} />
             <ClaimSection
               arte={config.arteClaim}

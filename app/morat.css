@@ -569,6 +569,13 @@ a[data-slot]:hover img {
   padding: 17px 44px;
   font-size: 14px;
 }
+/* `.mt-buy` was written for anchors. These reset what a <button> drags in —
+   the suite card and the verification form both use one. */
+button.mt-buy {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
 /* Botón sin enlace todavía: se ve igual, pero no navega */
 .mt-buy-off {
   cursor: default;
@@ -1005,6 +1012,99 @@ a[data-slot]:hover img {
 }
 @media (max-width: 600px) {
   .mt-suite { padding: 24px 20px 20px; }
+}
+
+/* ===== Verificación de compra ===== */
+.mt-verif {
+  max-width: 720px;
+}
+.mt-verif-title {
+  margin: 0;
+  font-family: var(--mt-display);
+  font-size: clamp(20px, 3.6vw, 32px);
+  font-weight: 900;
+  font-stretch: 115%;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: var(--mt-hueso);
+}
+.mt-verif .mt-prism-bar {
+  margin: 18px auto;
+}
+.mt-verif-text {
+  margin: 0 auto 26px;
+  max-width: 520px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(244, 242, 236, 0.7);
+}
+
+.mt-verif-msg {
+  margin: 0 0 20px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(244, 242, 236, 0.82);
+}
+.mt-verif-soporte {
+  margin: 0 0 24px;
+  padding: 14px 16px;
+  border: 1px solid var(--mt-linea);
+  border-radius: 4px;
+  background: rgba(244, 242, 236, 0.03);
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(244, 242, 236, 0.8);
+}
+.mt-verif-soporte a {
+  color: var(--mt-hueso);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(244, 242, 236, 0.4);
+  word-break: break-word;
+}
+.mt-verif-soporte a:hover {
+  border-bottom-color: var(--mt-hueso);
+}
+
+.mt-verif-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: stretch;
+}
+.mt-verif-label {
+  font-family: var(--mt-mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--mt-humo);
+}
+.mt-verif-input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgba(244, 242, 236, 0.24);
+  border-radius: 2px;
+  background: rgba(244, 242, 236, 0.04);
+  color: var(--mt-hueso);
+  font-family: var(--mt-mono);
+  font-size: 15px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.mt-verif-input::placeholder {
+  color: rgba(244, 242, 236, 0.35);
+}
+.mt-verif-input:focus {
+  outline: none;
+  border-color: rgba(244, 242, 236, 0.6);
+  background: rgba(244, 242, 236, 0.07);
+}
+.mt-verif-input:disabled {
+  opacity: 0.6;
+}
+/* The form stacks, so the shared inline-block sizing needs widening. */
+.mt-verif-form .mt-buy {
+  margin-top: 8px;
+  width: 100%;
+  text-align: center;
 }
 
 /* ===== Modal de la suite ===== */

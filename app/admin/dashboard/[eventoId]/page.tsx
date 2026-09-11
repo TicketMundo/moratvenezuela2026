@@ -17,6 +17,7 @@ import { IntroSection } from "@/components/admin/editor/sections/IntroSection";
 import { MarqueeSection } from "@/components/admin/editor/sections/MarqueeSection";
 import { BeneficoSection } from "@/components/admin/editor/sections/BeneficoSection";
 import { EntradasSection } from "@/components/admin/editor/sections/EntradasSection";
+import { VerificacionSection } from "@/components/admin/editor/sections/VerificacionSection";
 import { BandaSection } from "@/components/admin/editor/sections/BandaSection";
 import { ClaimSection } from "@/components/admin/editor/sections/ClaimSection";
 import { VideosSection } from "@/components/admin/editor/sections/VideosSection";
@@ -181,6 +182,7 @@ export default function EventoEditorPage() {
               <MarqueeSection />
               <BeneficoSection />
               <EntradasSection eventoId={eventoId} />
+              <VerificacionSection />
               <BandaSection eventoId={eventoId} />
               <ClaimSection eventoId={eventoId} />
               <VideosSection eventoId={eventoId} />
