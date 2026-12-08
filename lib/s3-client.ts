@@ -81,7 +81,7 @@ export async function copyObject(srcKey: string, destKey: string): Promise<void>
       Bucket: bucketName(),
       CopySource: `/${bucketName()}/${encodeURIComponent(srcKey)}`,
       Key: destKey,
-      ACL: "public-read"
+      ACL: "private"
     })
   );
 }

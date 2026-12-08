@@ -48,17 +48,6 @@ export async function POST(req: Request) {
       };
       const requestBody = JSON.stringify({ user, password });
 
-      console.log("[login] → request", {
-        url: coreEndpoint,
-        method: "POST",
-        headers: requestHeaders,
-        body: { user, password: "***" },
-        bodyRaw: requestBody.replace(
-          /"password":"[^"]*"/,
-          '"password":"***"'
-        ),
-      });
-
       const startedAt = Date.now();
       const coreRes = await fetch(coreEndpoint, {
         method: "POST",
@@ -66,11 +55,6 @@ export async function POST(req: Request) {
         body: requestBody,
       });
       const elapsedMs = Date.now() - startedAt;
-
-      const responseHeaders: Record<string, string> = {};
-      coreRes.headers.forEach((value, key) => {
-        responseHeaders[key] = value;
-      });
 
       const rawBody = await coreRes.text();
       let parsedBody: unknown = null;
@@ -80,14 +64,7 @@ export async function POST(req: Request) {
         parsedBody = rawBody;
       }
 
-      console.log("[login] ← response", {
-        status: coreRes.status,
-        statusText: coreRes.statusText,
-        elapsedMs,
-        contentType: coreRes.headers.get("content-type"),
-        headers: responseHeaders,
-        body: parsedBody,
-      });
+      console.log("[login] core response", { status: coreRes.status, elapsedMs });
 
       if (!coreRes.ok) {
         return NextResponse.json({ error: "Credenciales inválidas" }, { status: 401 });

@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 import { moratConfigSchema } from "@/lib/schemas";
-import { configKey, backupKey, readJson, writeJson, copyObject } from "@/lib/s3-client";
+import { configKey, backupKey, backupsPrefix, readJson, writeJson, copyObject } from "@/lib/s3-client";
+import { requireAdmin } from "@/lib/require-admin";
+import { rechazarOtroEvento } from "@/lib/evento-propio";
 
 export const runtime = "nodejs";
 
@@ -11,7 +13,13 @@ export async function POST(
   req: Request,
   { params }: { params: { id: string } }
 ) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   const { id } = params;
+
+  const otroEvento = rechazarOtroEvento(id);
+  if (otroEvento) return otroEvento;
 
   if (!ID_RX.test(id)) {
     return NextResponse.json({ error: "Invalid evento id" }, { status: 400 });
@@ -26,9 +34,9 @@ export async function POST(
 
   const { key } = (body ?? {}) as { key?: string };
 
-  if (typeof key !== "string" || !key.startsWith(`eventos/${id}/backups/`)) {
+  if (typeof key !== "string" || !key.startsWith(backupsPrefix(id))) {
     return NextResponse.json(
-      { error: `key must start with eventos/${id}/backups/` },
+      { error: "Backup key fuera de este evento" },
       { status: 400 }
     );
   }

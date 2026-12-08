@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { listObjects, backupsPrefix } from "@/lib/s3-client";
+import { requireAdmin } from "@/lib/require-admin";
+import { rechazarOtroEvento } from "@/lib/evento-propio";
 
 export const runtime = "nodejs";
 
@@ -9,7 +11,13 @@ export async function GET(
   _req: Request,
   { params }: { params: { id: string } }
 ) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   const { id } = params;
+
+  const otroEvento = rechazarOtroEvento(id);
+  if (otroEvento) return otroEvento;
 
   if (!ID_RX.test(id)) {
     return NextResponse.json({ error: "Invalid evento id" }, { status: 400 });
