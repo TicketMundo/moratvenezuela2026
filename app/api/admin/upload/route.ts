@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { uploadBuffer, assetKey, deleteObject, urlToKey } from "@/lib/s3-client";
+import { requireAdmin } from "@/lib/require-admin";
+import { rechazarOtroEvento, prefijoEventoPropio } from "@/lib/evento-propio";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -16,6 +18,9 @@ const MIME_TO_EXT: Record<string, string> = {
 };
 
 export async function POST(req: Request) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   try {
     let formData: FormData;
     try {
@@ -30,6 +35,10 @@ export async function POST(req: Request) {
       typeof eventoIdRaw === "string" && eventoIdRaw.trim() !== ""
         ? eventoIdRaw.trim()
         : "shared";
+
+    if (rechazarOtroEvento(eventoId)) {
+      return NextResponse.json({ error: "Evento no permitido" }, { status: 403 });
+    }
 
     if (!ID_RX.test(eventoId)) {
       return NextResponse.json({ error: "Invalid eventoId" }, { status: 400 });
@@ -73,6 +82,9 @@ export async function POST(req: Request) {
 }
 
 export async function DELETE(req: Request) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   try {
     const body = await req.json();
     const url = typeof body?.url === "string" ? body.url.trim() : "";
@@ -83,6 +95,11 @@ export async function DELETE(req: Request) {
 
     // Forbid deleting config files or backups
     if (key.endsWith(".json") || key.includes("/backups/")) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
+
+    // Only this deployment's own event folder, never the rest of the bucket
+    if (!key.startsWith(prefijoEventoPropio())) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 
