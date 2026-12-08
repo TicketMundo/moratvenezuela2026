@@ -66,7 +66,9 @@ export async function POST(req: Request) {
 
       console.log("[login] core response", { status: coreRes.status, elapsedMs });
 
-      if (!coreRes.ok) {
+      // El core responde HTTP 200 con `true` (válido) o `false` (inválido):
+      // solo un `true` explícito es un login correcto.
+      if (!coreRes.ok || parsedBody !== true) {
         return NextResponse.json({ error: "Credenciales inválidas" }, { status: 401 });
       }
 
